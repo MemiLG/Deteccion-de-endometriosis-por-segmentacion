@@ -26,3 +26,15 @@ EPOCAS = 40
 LR = 1e-4             # Adam; bajo porque el encoder ya viene preentrenado
 UMBRAL = 0.5
 NOMBRE = 'base'
+
+# nnU-Net v2 con ResEnc M (notebook nnUNet_ResEncM_Utero.ipynb)
+NNUNET_ID = 501
+NNUNET_NOMBRE = 'Dataset501_UteroT2FS'
+NNUNET_PLANNER = 'nnUNetPlannerResEncM'
+NNUNET_PLANS = 'nnUNetResEncUNetMPlans'
+NNUNET_CONFIG = '3d_fullres'
+NNUNET_EPOCAS = 100       # en una T4 gratis: ~4-7 h; con 250, ~10-17 h (varias sesiones)
+NNUNET_GUARDAR_CADA = 10  # épocas entre checkpoints (nnU-Net trae 50 por defecto)
+NNUNET_RAW = '/content/nnUNet_raw'                    # local: se rearma en cada sesión
+NNUNET_PREPROCESSED = '/content/nnUNet_preprocessed'  # local: rápido de leer
+NNUNET_RESULTS = os.path.join(DATA_DIR, 'nnUNet_results')  # en Drive: sobrevive a los cortes
