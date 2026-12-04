@@ -21,15 +21,21 @@ from .utils import cargar
 
 
 def configurar_entorno(raw=config.NNUNET_RAW, pre=config.NNUNET_PREPROCESSED,
-                       res=config.NNUNET_RESULTS, n_proc_da=2):
-    """Variables de entorno que lee nnU-Net (también las heredan los comandos `!nnUNetv2_...`)."""
+                       res=config.NNUNET_RESULTS, n_proc=None):
+    """Variables de entorno que lee nnU-Net (también las heredan los comandos `!nnUNetv2_...`).
+
+    n_proc: procesos para la aumentación de datos; por defecto, todos los CPU de la máquina
+    (T4: 2, L4/A100: más). Devuelve ese número para usarlo en los `-np` de los comandos.
+    """
+    n_proc = n_proc or os.cpu_count() or 2
     for d in (raw, pre, res):
         os.makedirs(d, exist_ok=True)
     os.environ['nnUNet_raw'] = raw
     os.environ['nnUNet_preprocessed'] = pre
     os.environ['nnUNet_results'] = res
-    os.environ['nnUNet_n_proc_DA'] = str(n_proc_da)  # Colab tiene 2 CPU
-    os.environ['nnUNet_compile'] = 'f'               # torch.compile no aporta en una T4
+    os.environ['nnUNet_n_proc_DA'] = str(n_proc)
+    os.environ['nnUNet_compile'] = 'f'  # torch.compile no aporta en una T4
+    return n_proc
 
 
 def nombre_trainer(epocas=config.NNUNET_EPOCAS):
